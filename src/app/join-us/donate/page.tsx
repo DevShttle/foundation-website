@@ -269,7 +269,7 @@ export default function DonatePage() {
                 <Image
                   src="/images/qr-code.jpg"
                   alt="UPI QR Code"
-                  width={150}
+                  width={130}
                   height={150}
                   className="rounded-lg object-contain"
                 />
