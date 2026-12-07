@@ -67,12 +67,12 @@ export default function DonatePage() {
 
   const bankDetails = {
     accountName: "ISLAH FOUNDATION",
-    bankName: "State Bank of India",
-    accountNumber: "42589012345",
-    ifscCode: "SBIN0001234",
+    bankName: "Central Bank of India",
+    accountNumber: "4180369050",
+    ifscCode: "CBIN0281054",
     branch: "Bahadurganj, Kishanganj",
-    accountType: "Current / Trust Account",
-    upiId: "islahfoundation@upi",
+    accountType: "Current Account",
+    upiId: "20261207000230-qrp@cbin",
   };
 
   const copyToClipboard = (text: string, fieldName: string) => {

@@ -22,15 +22,17 @@ export const programs: Program[] = [
     image: "/images/programmes/card-education.jpeg",
     title: "Islah Academy",
     slug: "education",
+
     summary:
       "A structured full-day learning environment providing education, guidance and Tarbiyah closer to home.",
+
     category: "Education",
     status: "Active",
 
     challenge: [
-      "Many students in nearby villages have limited access to experienced teachers, regular academic guidance, mentoring and a structured place to study.",
-      "Better educational opportunities are often available in towns, but sending a child away from home may require hostel, food, travel and other expenses that many families cannot easily afford.",
-      "We believe a student should not miss out on a good educational environment simply because the family cannot afford residential education."
+      "Many students in nearby villages have limited access to experienced subject teachers, regular academic guidance, mentoring and a structured place to study.",
+      "Better educational opportunities are often concentrated in towns and larger centres, but sending a child away from home can involve hostel, food, travel and other living expenses that many families cannot easily afford.",
+      "We believe a student should not miss out on a good educational environment simply because the family cannot afford hostel or residential-school expenses."
     ],
 
     objective:
@@ -41,11 +43,11 @@ export const programs: Program[] = [
 
     locations: [
       "Masum Complex, New Hat Laucha",
-      "Bahadurganj, Kishanganj"
+      "Bahadurganj, Kishanganj, Bihar"
     ],
 
     outputs: [
-      { label: "Current Students", value: "Around 45" },
+      { label: "Current Students", value: "Around 35" },
       { label: "Teachers", value: "4" }
     ],
 
@@ -53,22 +55,22 @@ export const programs: Program[] = [
       {
         title: "Structured Full-Day Learning",
         description:
-          "Students follow a consistent daily routine of academic classes, supervised self-study, board preparation and doubt solving."
+          "Students spend the day in a structured environment that includes academic classes, supervised self-study, revision, board preparation, doubt solving and regular study routines."
       },
       {
         title: "Academic Monitoring & Support",
         description:
-          "Teachers identify learning gaps, monitor attendance and progress, and provide offline or hybrid guidance according to each student's needs."
+          "Teachers regularly observe students' progress, study habits and learning difficulties, while providing offline and online support according to available teaching resources."
       },
       {
         title: "Tarbiyah, Mentorship & Exposure",
         description:
-          "Tarbiyah, character guidance, mentoring and interaction with educators and professionals strengthen students' confidence and aspirations."
+          "Alongside academics, students receive Tarbiyah, character guidance, mentoring and opportunities to interact with educators and professionals."
       }
     ],
 
     expectedOutcomes:
-      "Students develop stronger academic foundations, disciplined study habits, improved examination readiness, greater confidence and values-led personal growth while remaining connected to their families and communities.",
+      "The Academy aims to help students develop stronger academic foundations, better study habits, greater discipline, improved examination readiness, good character and wider awareness of educational opportunities while remaining connected to their families.",
 
     gallery: [
       "/images/programmes/edu-gal-02.PNG",
@@ -85,24 +87,24 @@ export const programs: Program[] = [
     slug: "mentorship",
 
     summary:
-      "Helping students learn from teachers, professionals and mentors beyond the classroom.",
+      "Connecting students with teachers, professionals and mentors who can guide them beyond the classroom.",
 
     category: "Mentorship",
     status: "Active",
 
     challenge: [
-      "Many students make important academic and career decisions without regular access to experienced people who can explain their options, encourage consistent study and help them respond to setbacks.",
-      "Schools and families provide essential support, but students can still lack personalised guidance, professional exposure and a trusted mentor with whom they can discuss goals and challenges."
+      "Students from village communities may have limited opportunities to interact with professionals, experienced educators, university students and people working in different fields.",
+      "Along with academic teaching, students often need guidance on study habits, board-exam preparation, career choices, educational opportunities, discipline and decision-making."
     ],
 
     objective:
-      "To connect students with teachers, professionals, alumni and mentors who can guide them in academics, board-exam preparation, study habits, career awareness and personal development.",
+      "To connect students with teachers, professionals, alumni and mentors who can share practical experience and provide academic, educational and career guidance.",
 
     whoItServes:
-      "School students who can benefit from academic guidance, career awareness, mentoring and exposure to wider educational opportunities.",
+      "Students who can benefit from academic guidance, board-exam support, career awareness, mentoring and exposure to opportunities beyond their immediate surroundings.",
 
     locations: [
-      "Islah Academy, Bahadurganj",
+      "Islah Academy, New Hat Laucha",
       "Online"
     ],
 
@@ -113,24 +115,24 @@ export const programs: Program[] = [
 
     activities: [
       {
-        title: "Student Needs & Mentor Matching",
+        title: "Student Interaction Sessions",
         description:
-          "Students' academic, career and personal-development needs are identified so they can be connected with suitable teachers, professionals or mentors."
+          "Teachers, professionals, alumni and experienced individuals interact with students and share practical lessons from their educational and professional journeys."
       },
       {
-        title: "Regular Mentoring Sessions",
+        title: "Academic & Career Guidance",
         description:
-          "One-to-one and group sessions are delivered online or offline to support study habits, board preparation, confidence and decision-making."
+          "Sessions may cover board preparation, study planning, educational opportunities, career awareness, discipline, time management and decision-making."
       },
       {
-        title: "Follow-up & Opportunity Exposure",
+        title: "Exposure to Opportunities",
         description:
-          "Mentors review student goals, track progress and introduce relevant educational pathways, careers and wider learning opportunities."
+          "Students are introduced to educational pathways, institutions, examinations, careers and experiences that may not be widely known in their immediate surroundings."
       }
     ],
 
     expectedOutcomes:
-      "Students gain clearer academic and career direction, stronger study habits, greater confidence in seeking guidance and broader awareness of educational and professional opportunities.",
+      "The initiative aims to help students develop clearer academic direction, stronger study habits, greater confidence in seeking guidance and better awareness of future educational and career opportunities.",
 
     gallery: [
       "/images/programmes/card-mentoring.png",
@@ -152,8 +154,8 @@ export const programs: Program[] = [
     status: "Planned",
 
     challenge: [
-      "Students in village communities often have limited access to computers, reliable digital learning opportunities and practical communication training.",
-      "As education and employment increasingly require digital confidence, this gap can prevent capable young people from accessing information, completing online tasks and preparing for future opportunities."
+      "Students in village communities may have limited access to computers, digital learning tools, spoken-English practice and practical communication training.",
+      "As education and future careers increasingly require digital and communication skills, students also need opportunities to develop abilities beyond their regular school syllabus."
     ],
 
     objective:
@@ -173,24 +175,24 @@ export const programs: Program[] = [
 
     activities: [
       {
-        title: "Curriculum & Resource Preparation",
+        title: "Basic Digital Skills",
         description:
-          "Relevant modules, devices, learning materials and volunteer trainers will be identified before each practical skills programme begins."
+          "The Foundation aims to introduce students to basic computer use, digital tools and responsible use of technology as resources become available."
       },
       {
-        title: "Hands-on Learning Sessions",
+        title: "Communication Development",
         description:
-          "Students will receive guided practice in basic computer use, digital literacy, spoken English, communication and career-readiness skills."
+          "Planned activities may include spoken English, communication, public speaking and opportunities for students to express their ideas more confidently."
       },
       {
-        title: "Practice, Projects & Feedback",
+        title: "Practical & Career Skills",
         description:
-          "Short tasks and practical projects will help students apply new skills, receive feedback and progress at an appropriate pace."
+          "Study skills, time management, problem solving, career awareness and other practical abilities may be introduced progressively with the help of suitable mentors."
       }
     ],
 
     expectedOutcomes:
-      "Students are expected to build practical digital and communication confidence, use technology more safely and independently, and become better prepared for further education and future opportunities.",
+      "The Foundation aims to help students gradually develop greater confidence in using technology, communicating effectively and preparing for further education and future opportunities.",
 
     gallery: [
       "/images/programmes/card-resources.jpeg",
@@ -206,18 +208,18 @@ export const programs: Program[] = [
     slug: "community",
 
     summary:
-      "Encouraging community participation in education, student development and responsible service.",
+      "Encouraging families, teachers, professionals and volunteers to participate in student and community development.",
 
     category: "Community",
     status: "Community Initiative",
 
     challenge: [
-      "Educational progress is difficult to sustain when parents, teachers, volunteers and local professionals work separately or are unsure how they can contribute.",
-      "Communities may have goodwill and useful skills, but need coordination, clear priorities and responsible ways to support students and local educational initiatives."
+      "A strong educational environment cannot be built by teachers alone. Students also benefit when families, professionals, volunteers and community members participate in their development.",
+      "Many people are willing to contribute time, knowledge or resources but may not know how their experience can be used meaningfully for students."
     ],
 
     objective:
-      "To involve parents, teachers, professionals, volunteers and well-wishers in creating a stronger educational environment for students and supporting meaningful community-based initiatives.",
+      "To encourage parents, teachers, professionals, volunteers and well-wishers to participate in education, mentoring and other meaningful community-based activities.",
 
     whoItServes:
       "Students, families and community members connected with Islah Foundation and its educational activities.",
@@ -234,24 +236,24 @@ export const programs: Program[] = [
 
     activities: [
       {
-        title: "Community Consultation & Priority Setting",
+        title: "Community Participation",
         description:
-          "Parents, teachers and local stakeholders help identify educational and community needs that can be addressed responsibly."
+          "Parents, teachers, members and well-wishers are encouraged to remain involved in the educational development of students."
       },
       {
-        title: "Volunteer & Parent Participation",
+        title: "Volunteer Engagement",
         description:
-          "Community members contribute time, knowledge, mentoring, outreach or resources according to the needs of each initiative."
+          "People may contribute through teaching, mentoring, professional guidance, educational resources, technology support or other useful expertise."
       },
       {
-        title: "Coordinated Action & Follow-up",
+        title: "Student & Community Activities",
         description:
-          "Activities are organised with clear responsibilities, practical follow-up and feedback from participating students and families."
+          "The Foundation may organise educational, student-development, awareness and community activities according to local needs and available resources."
       }
     ],
 
     expectedOutcomes:
-      "Families and community members become more actively involved in education, local support networks grow stronger, and students benefit from a more encouraging and accountable learning environment.",
+      "The Foundation aims to build stronger cooperation between students, families, teachers, volunteers and supporters so that educational development becomes a shared community responsibility.",
 
     gallery: [
       "/images/programmes/card-community.png",
@@ -273,12 +275,12 @@ export const programs: Program[] = [
     status: "Community Initiative",
 
     challenge: [
-      "The cost of books, study materials, examination support and other learning resources can interrupt a student's progress even when the student is motivated to continue.",
-      "Families facing financial pressure may be forced to delay or reduce educational spending, while available donations do not always reach verified needs through a transparent process."
+      "For some families, educational expenses such as books, study materials, examination preparation and other learning resources can become difficult to manage.",
+      "Financial limitations should not unnecessarily prevent a capable student from accessing useful educational support."
     ],
 
     objective:
-      "To help reduce financial barriers to education by supporting students with books, study materials, academic resources and other educational assistance where possible.",
+      "To help reduce financial barriers to education by supporting students with books, study materials, academic resources and other suitable educational assistance where possible.",
 
     whoItServes:
       "Students who may need additional educational support because of financial or resource limitations.",
@@ -289,29 +291,29 @@ export const programs: Program[] = [
 
     outputs: [
       { label: "Support Type", value: "Need-Based" },
-      { label: "Focus", value: "Educational Resources" }
+      { label: "Focus", value: "Educational Support" }
     ],
 
     activities: [
       {
-        title: "Need Identification & Verification",
+        title: "Understanding Student Needs",
         description:
-          "Student needs are reviewed with families, teachers and available records so support can be prioritised fairly and responsibly."
+          "Educational needs may be identified through interaction with students, families and teachers before available support is considered."
       },
       {
-        title: "Resource Mobilisation & Allocation",
+        title: "Learning Resources",
         description:
-          "Donations and available resources are matched to verified needs, including books, study materials and other educational assistance."
+          "Depending on available resources, support may include books, study materials and other items that directly contribute to a student's education."
       },
       {
-        title: "Distribution, Follow-up & Reporting",
+        title: "Educational Assistance",
         description:
-          "Support is documented and followed up to understand whether the resources reached the student and contributed to continued learning."
+          "Where appropriate and resources permit, the Foundation may consider additional educational support according to the student's situation and genuine need."
       }
     ],
 
     expectedOutcomes:
-      "Students facing resource limitations receive timely educational support, participate more consistently in learning and experience fewer financial barriers to continuing their studies.",
+      "The aim is to reduce avoidable resource-related barriers and help students continue their education with access to the basic learning support they need.",
 
     gallery: [
       "/images/programmes/card-resources.jpeg",
@@ -330,10 +332,34 @@ export interface ImpactStat {
 }
 
 export const impactStats: ImpactStat[] = [
-  { id: "stat1", value: 60, unit: "+", description: "Students Supported", isVisible: true },
-  { id: "stat2", value: 3000, unit: "+", description: "Learning Sessions Conducted", isVisible: true },
-  { id: "stat3", value: 200, unit: "+", description: "Books Distributed", isVisible: true },
-  { id: "stat4", value: 8, unit: "", description: "Active Volunteers", isVisible: true },
+  {
+    id: "stat1",
+    value: 35,
+    unit: "",
+    description: "Current Students — Approx.",
+    isVisible: true
+  },
+  {
+    id: "stat2",
+    value: 4,
+    unit: "",
+    description: "Teachers",
+    isVisible: true
+  },
+  {
+    id: "stat3",
+    value: 8,
+    unit: "",
+    description: "Class 10 Students — Approx.",
+    isVisible: true
+  },
+  {
+    id: "stat4",
+    value: 10,
+    unit: "+",
+    description: "Surrounding Villages within Reach",
+    isVisible: true
+  }
 ];
 
 export interface BoardMember {
@@ -349,35 +375,40 @@ export const boardMembers: BoardMember[] = [
     id: "b1",
     name: "Md. Niyaz Asghar",
     role: "Founder, Settlor, Managing Trustee & President",
-    bio: "Driving the vision and strategic direction of Islah Foundation with a focus on educational equity and community empowerment.",
+    bio:
+      "Provides overall leadership and supports the educational direction and development of Islah Foundation.",
     image: "/images/team/trustee-1.png"
   },
   {
     id: "b2",
     name: "Md. Mashkoor Zaidi",
     role: "Secretary",
-    bio: "Managing organizational operations, community outreach, and the daily administration of educational programs.",
+    bio:
+      "Supports the Foundation's administration, coordination, community communication and educational activities.",
     image: "/images/team/trustee-2.jpg"
   },
   {
     id: "b3",
     name: "Ms. Chameli Begum",
     role: "Treasurer",
-    bio: "Ensuring transparent financial governance and responsible allocation of resources across all initiatives.",
+    bio:
+      "Supports financial record-keeping and the responsible handling of Foundation resources.",
     image: "/images/team/trustee-3.png"
   },
   {
     id: "b4",
     name: "Md. Asadulla Wakil",
     role: "Trustee",
-    bio: "Providing guidance on educational standards and community relations.",
+    bio:
+      "Supports the Foundation's educational work, community coordination and institutional development.",
     image: "/images/team/trustee-5.jpg"
   },
   {
     id: "b5",
     name: "Karim Iqbal Saquib",
     role: "Trustee",
-    bio: "Supporting youth mentorship and skills development programs.",
+    bio:
+      "Supports student mentoring, guidance and educational development activities.",
     image: "/images/team/trustee-5.png"
   }
 ];
@@ -398,33 +429,74 @@ export interface Story {
 export const stories: Story[] = [
   {
     id: "s1",
-    title: "Building confidence through consistent mentoring",
-    summary: "How weekly guidance helped a high school student discover their academic potential.",
+    title: "Guiding students for board exam preparation",
+
+    summary:
+      "A student interaction session focused on study habits, discipline and making better use of the learning opportunities available at Islah Academy.",
+
     category: "Mentorship",
-    date: "12 Oct 2025",
+    date: "18 Oct 2026",
+
     slug: "building-confidence-mentoring",
-    image: "/images/stories/story-1.png"
+
+    image: "/images/stories/story-1.png",
+
+    context:
+      "Students preparing for board examinations need more than subject teaching. They also need guidance on study planning, consistency, discipline and how to use the support available to them effectively.",
+
+    intervention:
+      "Islah Academy organised an online interaction session with Muntazir Rafi Alam, Operations Officer at HPCL and JNV Kishanganj alumnus, focusing on making the best use of the Academy's facilities for board-exam preparation.",
+
+    outcome:
+      "Students participated actively and received practical guidance on study habits, preparation strategy and maintaining a disciplined approach towards their examinations."
   },
+
   {
     id: "s2",
-    title: "Building foundational skills for board exam success",
-    summary: "Intensive classes to bridge learning gaps and prepare 9th and 10th graders for their upcoming board exams.",
+    title: "Strengthening foundations for board exam preparation",
+
+    summary:
+      "Structured academic support helps students strengthen earlier concepts while preparing for higher classes and board examinations.",
+
     category: "Education Support",
-    date: "04 Sep 2025",
+    date: "2026",
+
     slug: "impact-learning-kits",
+
     image: "/images/stories/story-2.png",
-    context: "Many students in the 8th and 9th grades were severely lagging behind, lacking basic reading and writing skills. Many had never taken professional classes or were unaware of the syllabus requirements from as early as 4th or 5th grade. Additionally, many struggled to speak proper Hindi, creating a significant barrier to their formal education.",
-    intervention: "We enrolled these students in extra, intensive classes to bridge their learning gaps. Our approach focused on completing basic foundational concepts and providing them with a structured, supportive learning environment tailored to their specific needs.",
-    outcome: "These students are now successfully studying in the 9th and 10th standards. Thanks to the supportive environment and intensive foundational work, they are now prepared to attempt their board exams this academic session."
+
+    context:
+      "Students may sometimes reach higher classes with gaps in important concepts from earlier years. These gaps can make advanced subjects and board preparation more difficult.",
+
+    intervention:
+      "Teachers at Islah Academy provide additional explanation, supervised study, revision, doubt solving and regular academic guidance to help students strengthen important concepts.",
+
+    outcome:
+      "The aim is to help students build stronger academic foundations, improve consistency and approach their examinations with better preparation and understanding."
   },
+
   {
     id: "s3",
-    title: "First steps towards digital literacy",
-    summary: "Introducing foundational computer skills to eager learners in our community pilot.",
-    category: "Skills Development",
-    date: "22 Aug 2025",
+    title: "Connecting students with learning beyond the local area",
+
+    summary:
+      "Online teaching and mentoring help students interact with teachers and professionals who may not be available locally.",
+
+    category: "Digital Learning",
+    date: "2026",
+
     slug: "digital-literacy-pilot",
-    image: "/images/stories/story-3.jpg"
+
+    image: "/images/stories/story-3.jpg",
+
+    context:
+      "One of the challenges in the local area is the limited availability of experienced subject teachers, specialists and mentors in every field.",
+
+    intervention:
+      "Islah Academy is gradually using online classes and virtual interaction sessions alongside its physical classroom and local teaching environment.",
+
+    outcome:
+      "This approach aims to expand students' access to subject teachers, mentors, academic guidance and educational exposure beyond their immediate surroundings."
   }
 ];
 
@@ -440,19 +512,22 @@ export const testimonials: Testimonial[] = [
     id: "t1",
     name: "Local Teacher",
     role: "Community Partner",
-    quote: "The academic support has brought a noticeable difference in the students' enthusiasm. They feel supported and heard."
+    quote:
+      "The structured learning environment gives students regular guidance and encourages them to remain more consistent with their studies."
   },
   {
     id: "t2",
     name: "Parent of Student",
-    role: "Chandergaon",
-    quote: "Having mentors guide my child has given our whole family hope. We are seeing real progress."
+    role: "Islah Academy",
+    quote:
+      "Having an educational environment close to home allows our children to receive regular guidance while continuing to stay with their families."
   },
   {
     id: "t3",
     name: "Volunteer Educator",
     role: "Islah Foundation",
-    quote: "Seeing the students build confidence week by week is incredibly rewarding. This is community-led change at its best."
+    quote:
+      "The Academy gives teachers and mentors an opportunity to share their knowledge and experience with students who can benefit from additional guidance."
   }
 ];
 
@@ -470,61 +545,90 @@ export interface Update {
 export const updates: Update[] = [
   {
     id: "u8",
-    title: "Shifted to New Location",
-    summary: "We successfully relocated to a new, expanded facility to better accommodate our growing student base.",
+    title: "Islah Academy Shifted to Laucha",
+
+    summary:
+      "Islah Academy moved from Chandargaon to Laucha, a more central location with the potential to connect students from approximately 10–15 surrounding villages.",
+
     category: "Notices",
     date: "15 Jul 2026",
-    location: "Kishanganj",
+    location: "New Hat Laucha, Bahadurganj",
+
     slug: "shifted-to-new-location",
     image: "/images/news/news-6.jpg"
   },
+
   {
     id: "u2",
-    title: "Trust registration formally approved",
-    summary: "Islah Foundation is now officially a registered public charitable trust.",
+    title: "Islah Foundation Registered as a Public Charitable Trust",
+
+    summary:
+      "Islah Foundation was formally registered as a Public Charitable Trust on 14 July 2026 at the Sub-Registry Office, Bahadurganj, Bihar.",
+
     category: "Notices",
     date: "14 Jul 2026",
-    location: "Kishanganj",
+    location: "Bahadurganj, Bihar",
+
     slug: "trust-registration-approved",
     image: "/images/news/news-5.png"
   },
+
   {
     id: "u7",
-    title: "Second Foundation Day Celebration",
-    summary: "Recognizing another year of impactful community service and honoring the continuous dedication of our volunteers.",
+    title: "Second Foundation Day Programme",
+
+    summary:
+      "The Foundation marked another year of educational work and recognised the contribution of students, teachers, members, volunteers and supporters.",
+
     category: "Events",
     date: "31 May 2026",
-    location: "Chandergaon",
+    location: "Chandargaon",
+
     slug: "foundation-day-2026",
     image: "/images/news/news-4.jpg"
   },
+
   {
     id: "u6",
-    title: "Children's Day Celebration",
-    summary: "A special event dedicated entirely to our students, celebrating their potential and creativity.",
+    title: "Children's Day Programme",
+
+    summary:
+      "Students participated in a special programme with educational and student-development activities organised on the occasion of Children's Day.",
+
     category: "Events",
     date: "14 Nov 2025",
-    location: "Chandergaon",
+    location: "Chandargaon",
+
     slug: "childrens-day-2025",
     image: "/images/news/news-3.png"
   },
+
   {
     id: "u5",
-    title: "Foundation Day Celebration",
-    summary: "Celebrating our progress after a year of operations, having expanded to support 50 students.",
+    title: "Foundation Day Programme",
+
+    summary:
+      "Students, teachers and members came together to reflect on the Foundation's educational journey and its continued development.",
+
     category: "Events",
     date: "04 Apr 2025",
-    location: "Chandergaon",
+    location: "Chandargaon",
+
     slug: "foundation-day-2025",
     image: "/images/news/news-2.png"
   },
+
   {
     id: "u4",
-    title: "First Day of Islah Foundation",
-    summary: "The initiative officially began with just 10 students, sparking a journey of community-led education.",
+    title: "Beginning of Islah Foundation's Educational Work",
+
+    summary:
+      "Islah Foundation began its educational work in Chandargaon on 1 January 2024 with approximately 20 students and two teachers.",
+
     category: "Events",
     date: "01 Jan 2024",
-    location: "Chandergaon",
+    location: "Chandargaon",
+
     slug: "first-day-islah",
     image: "/images/news/news-1.png"
   }

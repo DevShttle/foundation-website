@@ -213,7 +213,7 @@ export default async function ProgrammePage({ params }: Props) {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-[#fbf8f1] p-6 rounded-xl border border-gray-100 group hover:border-brand-sage transition-colors">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2 block">Story of Change</span>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2 blo00220ck">Story of Change</span>
               <h3 className="font-serif text-xl text-brand-green mb-2 group-hover:text-brand-clay">Building confidence through consistent mentoring</h3>
               <Link href="/impact/stories/building-confidence-mentoring" className="text-xs font-bold text-brand-green">Read Story →</Link>
             </div>
