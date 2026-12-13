@@ -1,13 +1,29 @@
 "use client";
 import React, { useState } from "react";
 import { Send, CheckCircle2 } from "lucide-react";
+import { submitWebsiteForm } from "@/lib/website-forms";
 
 export function NewsletterSection() {
   const [submitted, setSubmitted] = useState(false);
+  const [submission, setSubmission] = useState<{ state: "idle" | "sending" | "error"; message: string }>({ state: "idle", message: "" });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    const formElement = e.currentTarget;
+    const formData = new FormData(formElement);
+    setSubmission({ state: "sending", message: "Subscribing…" });
+
+    try {
+      await submitWebsiteForm("newsletter", {
+        name: formData.get("name"),
+        email: formData.get("email"),
+        consent: formData.get("consent") === "on",
+      });
+      setSubmitted(true);
+      formElement.reset();
+    } catch (error) {
+      setSubmission({ state: "error", message: error instanceof Error ? error.message : "We could not save your subscription." });
+    }
   };
 
   return (
@@ -38,25 +54,28 @@ export function NewsletterSection() {
                 <div className="flex-1 space-y-4">
                   <input 
                     type="text" 
+                    name="name"
                     placeholder="Name" 
                     required 
                     className="w-full bg-transparent border-b border-brand-charcoal/20 px-0 py-3 text-brand-charcoal placeholder:text-brand-charcoal/50 focus:outline-none focus:border-brand-green transition-colors"
                   />
                   <input 
                     type="email" 
+                    name="email"
                     placeholder="Email Address" 
                     required 
                     className="w-full bg-transparent border-b border-brand-charcoal/20 px-0 py-3 text-brand-charcoal placeholder:text-brand-charcoal/50 focus:outline-none focus:border-brand-green transition-colors"
                   />
                   <div className="flex items-center gap-2 mt-4">
-                    <input type="checkbox" id="consent" required className="accent-brand-green" />
+                    <input type="checkbox" id="consent" name="consent" required className="accent-brand-green" />
                     <label htmlFor="consent" className="text-xs text-brand-charcoal/60 cursor-pointer">
                       I agree to receive updates and accept the privacy policy
                     </label>
                   </div>
+                  {submission.state === "error" && <p role="alert" className="text-sm font-medium text-red-700">{submission.message}</p>}
                 </div>
-                <button type="submit" className="h-12 px-8 bg-brand-green text-white rounded font-bold uppercase tracking-widest text-xs hover:bg-[#083F33] transition-colors flex items-center justify-center gap-2 sm:self-start mt-2">
-                  Subscribe <Send size={14} />
+                <button type="submit" disabled={submission.state === "sending"} className="h-12 px-8 bg-brand-green text-white rounded font-bold uppercase tracking-widest text-xs hover:bg-[#083F33] transition-colors flex items-center justify-center gap-2 sm:self-start mt-2 disabled:cursor-not-allowed disabled:opacity-60">
+                  <Send size={14} aria-hidden="true" /> {submission.state === "sending" ? "Subscribing…" : "Subscribe"}
                 </button>
               </form>
             )}

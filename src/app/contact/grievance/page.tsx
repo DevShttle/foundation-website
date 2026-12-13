@@ -15,7 +15,8 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { ArrowRight, ShieldAlert, Lock, Upload, CheckCircle2 } from "lucide-react";
+import { ShieldAlert, Lock, Upload, CheckCircle2 } from "lucide-react";
+import { submitWebsiteForm } from "@/lib/website-forms";
 
 const formSchema = z.object({
   name: z.string().optional(),
@@ -33,6 +34,7 @@ const formSchema = z.object({
 export default function GrievancePage() {
   const [submittedId, setSubmittedId] = useState<string | null>(null);
   const [supportingFile, setSupportingFile] = useState<File | null>(null);
+  const [submission, setSubmission] = useState<{ state: "idle" | "sending" | "error"; message: string }>({ state: "idle", message: "" });
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
@@ -54,11 +56,25 @@ export default function GrievancePage() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    // Generate private case reference
-    const refNum = "GRIEV-" + Math.floor(100000 + Math.random() * 900000);
-    setSubmittedId(refNum);
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    if (supportingFile && supportingFile.size > 3 * 1024 * 1024) {
+      setSubmission({ state: "error", message: "The supporting file must be 3 MB or smaller." });
+      return;
+    }
+
+    setSubmission({ state: "sending", message: "Submitting your grievance securely…" });
+    try {
+      const result = await submitWebsiteForm(
+        "grievance",
+        values,
+        supportingFile ? [{ field: "supportingFile", file: supportingFile }] : [],
+      );
+      setSubmittedId(result.reference ?? "Submitted");
+      setSupportingFile(null);
+      form.reset();
+    } catch (error) {
+      setSubmission({ state: "error", message: error instanceof Error ? error.message : "We could not submit your grievance." });
+    }
   }
 
   return (
@@ -84,7 +100,7 @@ export default function GrievancePage() {
             <CheckCircle2 size={64} className="text-brand-green mb-6" />
             <h2 className="font-serif text-3xl text-brand-green mb-4">Grievance Submitted Successfully</h2>
             <p className="text-gray-600 mb-8 max-w-lg">
-              Your report has been received and stored securely. It will be reviewed confidentially by our compliance team.
+              Your report has been delivered to the Foundation&apos;s designated inbox and will be reviewed confidentially by authorized personnel.
             </p>
             <div className="bg-[#f2eee4] p-6 rounded-lg w-full max-w-md border border-[#e1dfda]">
               <span className="block text-[10px] uppercase font-bold tracking-widest text-brand-clay mb-2">Case Reference Number</span>
@@ -108,6 +124,12 @@ export default function GrievancePage() {
 
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+
+                {submission.state !== "idle" && (
+                  <p role={submission.state === "error" ? "alert" : "status"} className={`rounded-lg p-4 text-sm font-medium ${submission.state === "error" ? "bg-red-50 text-red-700" : "bg-emerald-50 text-emerald-800"}`}>
+                    {submission.message}
+                  </p>
+                )}
 
                 <div className="bg-[#fcfbf9] border border-gray-100 p-6 rounded-lg space-y-6">
                   <h3 className="text-sm font-bold text-brand-charcoal uppercase tracking-widest border-b border-gray-200 pb-2">Reporter Information (Optional)</h3>
@@ -227,7 +249,7 @@ export default function GrievancePage() {
                     <>
                       <Upload size={24} className="text-gray-400 mb-2 group-hover:scale-110 transition-transform" />
                       <span className="text-xs font-bold text-brand-charcoal block mb-1">Upload Supporting File (Optional)</span>
-                      <span className="text-[10px] text-gray-500">PDF, JPG, PNG (Max 10MB)</span>
+                      <span className="text-xs text-gray-500">PDF, JPG, PNG, DOC or DOCX (Max 3 MB)</span>
                     </>
                   )}
                   <input id="grievance-file" type="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" className="hidden" onChange={handleFileChange} />
@@ -262,8 +284,8 @@ export default function GrievancePage() {
                   <span className="text-[10px] uppercase text-gray-500 font-bold tracking-widest bg-gray-100 px-3 py-1.5 rounded flex items-center gap-1">
                     <ShieldAlert size={12} /> Secure Endpoint
                   </span>
-                  <Button type="submit" className="w-full sm:w-auto bg-brand-clay hover:bg-[#96553a] text-white rounded font-bold uppercase tracking-widest text-xs py-6 px-8 flex items-center justify-center gap-2">
-                    Submit Securely <ArrowRight size={16} />
+                  <Button type="submit" disabled={submission.state === "sending"} className="w-full sm:w-auto bg-brand-clay hover:bg-[#96553a] text-white rounded font-bold uppercase tracking-widest text-xs py-6 px-8 flex items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-60">
+                    {submission.state === "sending" ? "Submitting…" : "Submit Securely"}
                   </Button>
                 </div>
               </form>

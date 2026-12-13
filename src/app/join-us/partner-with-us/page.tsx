@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -15,7 +15,8 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { ArrowRight, Building2, Users, GraduationCap, HeartHandshake } from "lucide-react";
+import { Building2, Users, GraduationCap, HeartHandshake, Send } from "lucide-react";
+import { submitWebsiteForm } from "@/lib/website-forms";
 
 const formSchema = z.object({
   organizationName: z.string().min(2, { message: "Organization name is required." }),
@@ -27,6 +28,7 @@ const formSchema = z.object({
 });
 
 export default function PartnerWithUsPage() {
+  const [submission, setSubmission] = useState<{ state: "idle" | "sending" | "success" | "error"; message: string }>({ state: "idle", message: "" });
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -39,10 +41,15 @@ export default function PartnerWithUsPage() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    alert("Inquiry submitted! (Mock)");
-    form.reset();
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    setSubmission({ state: "sending", message: "Sending your partnership inquiry…" });
+    try {
+      const result = await submitWebsiteForm("partner", values);
+      setSubmission({ state: "success", message: `${result.message} Our team will review it and respond using the contact details provided.` });
+      form.reset();
+    } catch (error) {
+      setSubmission({ state: "error", message: error instanceof Error ? error.message : "We could not send your inquiry." });
+    }
   }
 
   return (
@@ -96,6 +103,12 @@ export default function PartnerWithUsPage() {
 
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+
+              {submission.state !== "idle" && (
+                <p role={submission.state === "error" ? "alert" : "status"} className={`rounded-lg p-4 text-sm font-medium ${submission.state === "error" ? "bg-red-50 text-red-700" : "bg-emerald-50 text-emerald-800"}`}>
+                  {submission.message}
+                </p>
+              )}
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <FormField
@@ -183,8 +196,8 @@ export default function PartnerWithUsPage() {
                 )}
               />
 
-              <Button type="submit" className="bg-brand-green hover:bg-[#083F33] text-white rounded font-bold uppercase tracking-widest text-xs py-6 px-8 flex items-center gap-2">
-                Submit Inquiry <ArrowRight size={16} />
+              <Button type="submit" disabled={submission.state === "sending"} className="bg-brand-green hover:bg-[#083F33] text-white rounded font-bold uppercase tracking-widest text-xs py-6 px-8 flex items-center gap-2 disabled:cursor-not-allowed disabled:opacity-60">
+                <Send size={16} aria-hidden="true" /> {submission.state === "sending" ? "Submitting…" : "Submit Inquiry"}
               </Button>
             </form>
           </Form>

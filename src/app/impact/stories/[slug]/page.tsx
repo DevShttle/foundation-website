@@ -2,8 +2,9 @@ import React from "react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Calendar, Share2, Target } from "lucide-react";
+import { ArrowLeft, Calendar, Target } from "lucide-react";
 import { stories } from "@/lib/data";
+import { ShareButton } from "@/components/shared/ShareButton";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -68,9 +69,7 @@ export default async function StoryPage({ params }: Props) {
 
           <div className="mt-16 pt-8 border-t border-gray-100 flex items-center justify-between">
             <span className="text-xs text-gray-400">Consent for publication on file.</span>
-            <button className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-green hover:text-brand-clay transition-colors">
-              Share Story <Share2 size={14} />
-            </button>
+            <ShareButton label="Share Story" />
           </div>
 
         </div>

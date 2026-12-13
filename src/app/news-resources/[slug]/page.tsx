@@ -2,8 +2,9 @@ import React from "react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Calendar, Share2, MapPin } from "lucide-react";
+import { ArrowLeft, Calendar, MapPin } from "lucide-react";
 import { updates } from "@/lib/data";
+import { ShareButton } from "@/components/shared/ShareButton";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -46,11 +47,10 @@ export default async function UpdatePage({ params }: Props) {
         </section>
 
         <article className="prose prose-lg prose-emerald text-brand-charcoal/80 max-w-none">
+          <h2 className="font-serif text-2xl text-brand-green mt-10 mb-4">About this update</h2>
+          <p>{update.summary}</p>
           <p>
-            Detailed information regarding this update goes here. This section will contain the full text of the notice, announcement, or event summary.
-          </p>
-          <p>
-            It can include multiple paragraphs, embedded documents, lists, and links to external resources if necessary.
+            For supporting documents or further information, contact Islah Foundation at <a href="mailto:islahfoundation.ngo@gmail.com">islahfoundation.ngo@gmail.com</a>.
           </p>
           
           <h3 className="font-serif text-2xl text-brand-green mt-10 mb-4">Key Details</h3>
@@ -62,9 +62,7 @@ export default async function UpdatePage({ params }: Props) {
         </article>
 
         <div className="mt-16 pt-8 border-t border-gray-100 flex items-center justify-between">
-          <button className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-green hover:text-brand-clay transition-colors">
-            Share Update <Share2 size={14} />
-          </button>
+          <ShareButton label="Share Update" />
         </div>
 
       </div>

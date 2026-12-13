@@ -15,9 +15,10 @@ import {
   Info,
   CheckCircle2,
   ExternalLink,
-  Mail,
+  Send,
   MessageCircle
 } from "lucide-react";
+import { submitWebsiteForm } from "@/lib/website-forms";
 
 interface ImpactTier {
   amount: number;
@@ -64,7 +65,7 @@ export default function DonatePage() {
   const [donorReference, setDonorReference] = useState("");
   const [paymentMode, setPaymentMode] = useState("upi");
   const [receiptPrepared, setReceiptPrepared] = useState(false);
-  const [preparedEmailUrl, setPreparedEmailUrl] = useState("");
+  const [isSubmittingReceipt, setIsSubmittingReceipt] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
   const bankDetails = {
@@ -107,41 +108,32 @@ export default function DonatePage() {
     `Hello Islah Foundation, I have made a donation of ${amountText} and would like to request a donation receipt. Please let me know which transaction details you need for verification.`
   );
   const whatsappReceiptUrl = `https://wa.me/918757619741?text=${receiptMessage}`;
-  const emailReceiptUrl = `mailto:islahfoundation.ngo@gmail.com?subject=${encodeURIComponent("Donation receipt request")}&body=${receiptMessage}`;
 
-  const handleFormSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleFormSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     if (currentEffectiveAmount < 1) {
-      setFormError("Please choose a valid donation amount before preparing your receipt request.");
+      setFormError("Please choose a valid donation amount before submitting your receipt request.");
       return;
     }
 
-    const paymentLabels: Record<string, string> = {
-      upi: "UPI / QR Code",
-      neft: "NEFT / RTGS / IMPS",
-      cheque: "Cheque / Demand Draft",
-    };
-    const emailBody = [
-      "Hello Islah Foundation,",
-      "",
-      "I have completed a donation and would like to request a donation receipt.",
-      "",
-      `Name: ${donorName}`,
-      `Email: ${donorEmail}`,
-      `Mobile / WhatsApp: ${donorPhone}`,
-      `Amount: ${amountText}`,
-      `Payment method: ${paymentLabels[paymentMode] ?? paymentMode}`,
-      `Transaction ID / UTR: ${donorReference || "Not provided"}`,
-      "",
-      "Please verify the contribution against your bank records and let me know if any additional information is required.",
-    ].join("\n");
-
-    const mailtoUrl = `mailto:islahfoundation.ngo@gmail.com?subject=${encodeURIComponent("Donation receipt request")}&body=${encodeURIComponent(emailBody)}`;
     setFormError(null);
-    setPreparedEmailUrl(mailtoUrl);
-    setReceiptPrepared(true);
-    window.location.href = mailtoUrl;
+    setIsSubmittingReceipt(true);
+    try {
+      await submitWebsiteForm("donationReceipt", {
+        donorName,
+        donorEmail,
+        donorPhone,
+        donorReference,
+        paymentMode,
+        amount: currentEffectiveAmount,
+      });
+      setReceiptPrepared(true);
+    } catch (error) {
+      setFormError(error instanceof Error ? error.message : "We could not submit your receipt request.");
+    } finally {
+      setIsSubmittingReceipt(false);
+    }
   };
 
   return (
@@ -391,17 +383,11 @@ export default function DonatePage() {
               <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 size={36} />
               </div>
-              <h3 className="font-serif text-3xl text-brand-green mb-2">Your Receipt Request Is Ready</h3>
+              <h3 className="font-serif text-3xl text-brand-green mb-2">Receipt Request Submitted</h3>
               <p className="text-sm text-gray-600 max-w-lg mx-auto mb-6 leading-relaxed">
-                Your email app should open with a prepared request. Review and send that email to complete the request. Nothing is recorded until you send the email or contact us on WhatsApp.
+                Your request was delivered to Islah Foundation. The team will verify the contribution against the Foundation&apos;s bank records and contact you if any additional information is needed.
               </p>
               <div className="flex flex-col sm:flex-row justify-center gap-3">
-                <a
-                  href={preparedEmailUrl || emailReceiptUrl}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-green px-6 text-sm font-bold text-white transition-colors hover:bg-[#083F33]"
-                >
-                  <Mail size={17} aria-hidden="true" /> Open Email Again
-                </a>
                 <a
                   href={whatsappReceiptUrl}
                   target="_blank"
@@ -424,7 +410,7 @@ export default function DonatePage() {
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-widest text-brand-clay block mb-1">Step 3</span>
                 <h3 className="font-serif text-2xl text-brand-green">Request Digital Donation Receipt</h3>
-                <p className="text-sm text-gray-500">After completing your transfer, prepare an email request so the contribution can be verified against the Foundation&apos;s bank records.</p>
+                <p className="text-sm text-gray-500">After completing your transfer, submit this request so the contribution can be verified against the Foundation&apos;s bank records.</p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -509,9 +495,10 @@ export default function DonatePage() {
 
               <button
                 type="submit"
-                className="w-full bg-brand-green text-white py-3.5 rounded-lg font-bold uppercase tracking-wider hover:bg-[#083F33] transition-colors shadow-md flex items-center justify-center gap-2"
+                disabled={isSubmittingReceipt}
+                className="w-full bg-brand-green text-white py-3.5 rounded-lg font-bold uppercase tracking-wider hover:bg-[#083F33] transition-colors shadow-md flex items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                <Mail size={17} aria-hidden="true" /> Prepare Email Receipt Request
+                <Send size={17} aria-hidden="true" /> {isSubmittingReceipt ? "Submitting…" : "Submit Receipt Request"}
               </button>
 
               <div className="text-center">

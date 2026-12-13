@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import { FileText, Download, ShieldCheck, FileCheck2 } from "lucide-react";
+import { FileText, Mail, ShieldCheck, FileCheck2 } from "lucide-react";
 
 export default function ReportsPage() {
   const reports = [
@@ -8,25 +8,25 @@ export default function ReportsPage() {
       category: "Annual Reports",
       icon: FileText,
       items: [
-        { title: "Annual Activity Report 2024-2025", date: "April 2025", size: "2.4 MB", url: "/reports/annual-report-2024-2025.pdf" },
-        { title: "Community Initiative Summary 2024", date: "December 2024", size: "1.1 MB", url: "/reports/community-summary-2024.pdf" }
+        { title: "Annual Activity Report 2024-2025", date: "April 2025" },
+        { title: "Community Initiative Summary 2024", date: "December 2024" }
       ]
     },
     {
       category: "Governance & Legal",
       icon: FileCheck2,
       items: [
-        { title: "Registered Trust Deed (Redacted)", date: "July 2026", size: "4.5 MB", url: "/reports/trust-deed.pdf" },
-        { title: "Trustee Board Resolution (Extract)", date: "July 2026", size: "0.8 MB", url: "/reports/board-resolution.pdf" }
+        { title: "Registered Trust Deed (Redacted)", date: "July 2026" },
+        { title: "Trustee Board Resolution (Extract)", date: "July 2026" }
       ]
     },
     {
       category: "Policies",
       icon: ShieldCheck,
       items: [
-        { title: "Child Safeguarding Policy", date: "August 2026", size: "1.2 MB", url: "/reports/safeguarding-policy.pdf" },
-        { title: "Anti-Discrimination & Inclusion Policy", date: "August 2026", size: "0.9 MB", url: "/reports/anti-discrimination-policy.pdf" },
-        { title: "Financial Transparency Framework", date: "August 2026", size: "1.5 MB", url: "/reports/financial-framework.pdf" }
+        { title: "Child Safeguarding Policy", date: "August 2026" },
+        { title: "Anti-Discrimination & Inclusion Policy", date: "August 2026" },
+        { title: "Financial Transparency Framework", date: "August 2026" }
       ]
     }
   ];
@@ -44,7 +44,7 @@ export default function ReportsPage() {
             Reports & Publications
           </h1>
           <p className="text-lg text-brand-sage max-w-2xl mx-auto">
-            Access our official documentation, financial summaries, and governance policies. We believe in absolute transparency.
+            Review the documents currently listed by the Foundation and request an official copy from the administrative office.
           </p>
         </div>
       </section>
@@ -67,14 +67,14 @@ export default function ReportsPage() {
                   <div key={i} className="bg-white p-6 rounded-xl shadow-sm border border-brand-sage/50 flex items-start justify-between group hover:-translate-y-1 hover:shadow-md transition-all duration-300">
                     <div>
                       <h3 className="font-bold text-brand-charcoal mb-2 group-hover:text-brand-green transition-colors">{item.title}</h3>
-                      <div className="flex items-center gap-4 text-[10px] uppercase tracking-widest text-gray-500 font-bold">
+                      <div className="flex items-center gap-4 text-xs uppercase tracking-widest text-gray-500 font-bold">
                         <span>{item.date}</span>
                         <span>•</span>
-                        <span>PDF ({item.size})</span>
+                        <span>Available by request</span>
                       </div>
                     </div>
-                    <a href={item.url} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-[#f2eee4] flex items-center justify-center text-brand-clay group-hover:bg-brand-clay group-hover:text-white transition-colors shrink-0">
-                      <Download size={18} />
+                    <a href={`mailto:islahfoundation.ngo@gmail.com?subject=${encodeURIComponent(`Document request: ${item.title}`)}`} aria-label={`Request ${item.title} by email`} className="w-10 h-10 rounded-full bg-[#f2eee4] flex items-center justify-center text-brand-clay group-hover:bg-brand-clay group-hover:text-white transition-colors shrink-0">
+                      <Mail size={18} />
                     </a>
                   </div>
                 ))}

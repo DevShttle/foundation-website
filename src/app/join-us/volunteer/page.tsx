@@ -15,7 +15,8 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { BookOpen, CheckCircle2, Laptop, Mail, MessageCircle, Users } from "lucide-react";
+import { BookOpen, CheckCircle2, Laptop, MessageCircle, Send, Users } from "lucide-react";
+import { submitWebsiteForm } from "@/lib/website-forms";
 
 const formSchema = z.object({
   fullName: z.string().trim().min(2, { message: "Name must be at least 2 characters." }).max(100),
@@ -27,8 +28,7 @@ const formSchema = z.object({
 });
 
 export default function VolunteerPage() {
-  const [applicationPrepared, setApplicationPrepared] = useState(false);
-  const [preparedEmailUrl, setPreparedEmailUrl] = useState("");
+  const [submission, setSubmission] = useState<{ state: "idle" | "sending" | "success" | "error"; message: string }>({ state: "idle", message: "" });
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -41,26 +41,15 @@ export default function VolunteerPage() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    const emailBody = [
-      "Hello Islah Foundation,",
-      "",
-      "I would like to volunteer with Islah Foundation / Islah Academy.",
-      "",
-      `Full name: ${values.fullName}`,
-      `Email: ${values.email}`,
-      `Phone / WhatsApp: ${values.phone}`,
-      `Areas of interest: ${values.areasOfInterest}`,
-      `Availability: ${values.availability}`,
-      `Additional message: ${values.message || "Not provided"}`,
-      "",
-      "Please let me know the next steps and any verification or orientation requirements.",
-    ].join("\n");
-    const mailtoUrl = `mailto:islahfoundation.ngo@gmail.com?subject=${encodeURIComponent("Volunteer application")}&body=${encodeURIComponent(emailBody)}`;
-
-    setPreparedEmailUrl(mailtoUrl);
-    setApplicationPrepared(true);
-    window.location.href = mailtoUrl;
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    setSubmission({ state: "sending", message: "Sending your volunteer application…" });
+    try {
+      const result = await submitWebsiteForm("volunteer", values);
+      setSubmission({ state: "success", message: result.message });
+      form.reset();
+    } catch (error) {
+      setSubmission({ state: "error", message: error instanceof Error ? error.message : "We could not send your application." });
+    }
   }
 
   const whatsappUrl = `https://wa.me/918757619741?text=${encodeURIComponent("Hello Islah Foundation, I am interested in volunteering with Islah Foundation / Islah Academy. Please share the next steps and available volunteer roles.")}`;
@@ -104,23 +93,20 @@ export default function VolunteerPage() {
           <div className="mb-8">
             <h2 className="font-serif text-3xl text-brand-green">Volunteer Interest Form</h2>
             <p className="mt-2 text-sm leading-relaxed text-gray-600">
-              Complete the details below to prepare an email application. Review and send the email from your email app to complete your application.
+              Complete the details below and your application will be delivered directly to the Islah Foundation team.
             </p>
           </div>
 
-          {applicationPrepared && (
+          {submission.state === "success" && (
             <div className="mb-8 rounded-xl border border-emerald-200 bg-emerald-50 p-5" role="status">
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="mt-0.5 shrink-0 text-emerald-600" size={22} aria-hidden="true" />
                 <div>
-                  <h3 className="font-bold text-brand-green">Your application email is ready</h3>
+                  <h3 className="font-bold text-brand-green">Application submitted</h3>
                   <p className="mt-1 text-sm leading-relaxed text-gray-600">
-                    Your email app should open with the completed application. Nothing is submitted until you review and send that email.
+                    {submission.message} The team will review your interest and contact you using the details you provided.
                   </p>
                   <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-                    <a href={preparedEmailUrl} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand-green px-5 text-sm font-bold text-white hover:bg-[#083F33]">
-                      <Mail size={16} aria-hidden="true" /> Open Email Again
-                    </a>
                     <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-brand-green px-5 text-sm font-bold text-brand-green hover:bg-brand-green hover:text-white">
                       <MessageCircle size={16} aria-hidden="true" /> Ask on WhatsApp
                     </a>
@@ -132,6 +118,9 @@ export default function VolunteerPage() {
 
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+              {submission.state === "error" && (
+                <p role="alert" className="rounded-lg bg-red-50 p-4 text-sm font-medium text-red-700">{submission.message}</p>
+              )}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <FormField
                   control={form.control}
@@ -222,13 +211,13 @@ export default function VolunteerPage() {
                 )}
               />
 
-              <Button type="submit" className="bg-brand-green hover:bg-[#083F33] text-white rounded-lg font-bold text-sm py-6 px-8 flex items-center gap-2">
-                <Mail size={17} aria-hidden="true" /> Prepare Email Application
+              <Button type="submit" disabled={submission.state === "sending"} className="bg-brand-green hover:bg-[#083F33] text-white rounded-lg font-bold text-sm py-6 px-8 flex items-center gap-2 disabled:cursor-not-allowed disabled:opacity-60">
+                <Send size={17} aria-hidden="true" /> {submission.state === "sending" ? "Submitting…" : "Submit Application"}
               </Button>
 
               <div className="flex flex-col gap-3 border-t border-gray-100 pt-6 sm:flex-row sm:items-center sm:justify-between">
                 <p className="max-w-xl text-sm leading-relaxed text-gray-500">
-                  This website does not store your application. Your details are placed in a draft email and are shared with Islah Foundation only after you send it.
+                  Your application is sent to the Foundation&apos;s designated inbox. It is not published on the website.
                 </p>
                 <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-brand-green px-5 text-sm font-bold text-brand-green hover:bg-brand-green hover:text-white">
                   <MessageCircle size={16} aria-hidden="true" /> Ask on WhatsApp

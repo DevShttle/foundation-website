@@ -15,10 +15,13 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { ArrowRight, Upload, CheckCircle2 } from "lucide-react";
+import { Upload, CheckCircle2, Send } from "lucide-react";
+import { submitWebsiteForm } from "@/lib/website-forms";
 
 const formSchema = z.object({
   fullName: z.string().min(2, { message: "Name is required." }),
+  email: z.string().email({ message: "Enter a valid email address." }),
+  phone: z.string().trim().regex(/^[+0-9()\-\s]{10,20}$/, { message: "Enter a valid phone number." }),
   institution: z.string().min(2, { message: "Institution is required." }),
   course: z.string().min(2, { message: "Course details are required." }),
   year: z.string().min(1, { message: "Year or semester is required." }),
@@ -33,6 +36,7 @@ const formSchema = z.object({
 
 export default function InternshipPage() {
   const [files, setFiles] = React.useState<{ resume?: File; auth?: File; portfolio?: File }>({});
+  const [submission, setSubmission] = React.useState<{ state: "idle" | "sending" | "success" | "error"; message: string }>({ state: "idle", message: "" });
 
   const handleFileChange = (key: "resume" | "auth" | "portfolio", e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
@@ -50,6 +54,8 @@ export default function InternshipPage() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       fullName: "",
+      email: "",
+      phone: "",
       institution: "",
       course: "",
       year: "",
@@ -61,10 +67,31 @@ export default function InternshipPage() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    alert("Application submitted! (Mock)");
-    form.reset();
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    if (!files.resume || !files.auth) {
+      setSubmission({ state: "error", message: "Please attach both your resume and authorization letter." });
+      return;
+    }
+
+    const selectedFiles = [files.resume, files.auth, files.portfolio].filter((file): file is File => Boolean(file));
+    if (selectedFiles.some((file) => file.size > 3 * 1024 * 1024) || selectedFiles.reduce((total, file) => total + file.size, 0) > 4 * 1024 * 1024) {
+      setSubmission({ state: "error", message: "Each file must be 3 MB or smaller and all attachments together must be 4 MB or smaller." });
+      return;
+    }
+
+    setSubmission({ state: "sending", message: "Sending your internship application…" });
+    try {
+      const result = await submitWebsiteForm("internship", values, [
+        { field: "resume", file: files.resume },
+        { field: "authorization", file: files.auth },
+        ...(files.portfolio ? [{ field: "portfolio", file: files.portfolio }] : []),
+      ]);
+      setSubmission({ state: "success", message: result.message });
+      setFiles({});
+      form.reset();
+    } catch (error) {
+      setSubmission({ state: "error", message: error instanceof Error ? error.message : "We could not send your application." });
+    }
   }
 
   return (
@@ -91,6 +118,12 @@ export default function InternshipPage() {
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
 
+              {submission.state !== "idle" && (
+                <p role={submission.state === "error" ? "alert" : "status"} className={`rounded-lg p-4 text-sm font-medium ${submission.state === "error" ? "bg-red-50 text-red-700" : "bg-emerald-50 text-emerald-800"}`}>
+                  {submission.state === "success" ? `${submission.message} We will contact you after reviewing your application.` : submission.message}
+                </p>
+              )}
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <FormField
                   control={form.control}
@@ -100,6 +133,32 @@ export default function InternshipPage() {
                       <FormLabel className="text-xs uppercase tracking-wider font-bold text-brand-green">Full Name *</FormLabel>
                       <FormControl>
                         <Input placeholder="Enter your full name" {...field} className="bg-brand-ivory border-brand-sage focus-visible:ring-brand-green" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-xs uppercase tracking-wider font-bold text-brand-green">Email Address *</FormLabel>
+                      <FormControl>
+                        <Input type="email" autoComplete="email" placeholder="Enter your email address" {...field} className="bg-brand-ivory border-brand-sage focus-visible:ring-brand-green" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="phone"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-xs uppercase tracking-wider font-bold text-brand-green">Mobile / WhatsApp *</FormLabel>
+                      <FormControl>
+                        <Input type="tel" inputMode="tel" autoComplete="tel" placeholder="Enter your phone number" {...field} className="bg-brand-ivory border-brand-sage focus-visible:ring-brand-green" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -202,7 +261,7 @@ export default function InternshipPage() {
                     <>
                       <Upload size={24} className="text-brand-clay mb-2 group-hover:scale-110 transition-transform" />
                       <span className="text-xs font-bold text-brand-green block mb-1">Resume / CV *</span>
-                      <span className="text-[10px] text-gray-500">PDF, max 5MB</span>
+                      <span className="text-xs text-gray-500">PDF or DOC, max 3 MB</span>
                     </>
                   )}
                   <input id="resume-upload" type="file" accept=".pdf,.doc,.docx" className="hidden" onChange={(e) => handleFileChange("resume", e)} />
@@ -221,7 +280,7 @@ export default function InternshipPage() {
                     <>
                       <Upload size={24} className="text-brand-clay mb-2 group-hover:scale-110 transition-transform" />
                       <span className="text-xs font-bold text-brand-green block mb-1">Authorization Letter *</span>
-                      <span className="text-[10px] text-gray-500">From Institution</span>
+                      <span className="text-xs text-gray-500">From institution, max 3 MB</span>
                     </>
                   )}
                   <input id="auth-upload" type="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" className="hidden" onChange={(e) => handleFileChange("auth", e)} />
@@ -240,7 +299,7 @@ export default function InternshipPage() {
                     <>
                       <Upload size={24} className="text-brand-clay mb-2 group-hover:scale-110 transition-transform" />
                       <span className="text-xs font-bold text-brand-green block mb-1">Portfolio (Optional)</span>
-                      <span className="text-[10px] text-gray-500">PDF or Link</span>
+                      <span className="text-xs text-gray-500">PDF, DOC or ZIP, max 3 MB</span>
                     </>
                   )}
                   <input id="portfolio-upload" type="file" accept=".pdf,.zip,.doc,.docx" className="hidden" onChange={(e) => handleFileChange("portfolio", e)} />
@@ -290,8 +349,10 @@ export default function InternshipPage() {
                 )}
               />
 
-              <Button type="submit" className="bg-brand-green hover:bg-[#083F33] text-white rounded font-bold uppercase tracking-widest text-xs py-6 px-8 flex items-center gap-2">
-                Submit Application <ArrowRight size={16} />
+              <p className="text-sm text-gray-500">Attachments may total up to 4 MB.</p>
+
+              <Button type="submit" disabled={submission.state === "sending"} className="bg-brand-green hover:bg-[#083F33] text-white rounded font-bold uppercase tracking-widest text-xs py-6 px-8 flex items-center gap-2 disabled:cursor-not-allowed disabled:opacity-60">
+                <Send size={16} aria-hidden="true" /> {submission.state === "sending" ? "Submitting…" : "Submit Application"}
               </Button>
             </form>
           </Form>
