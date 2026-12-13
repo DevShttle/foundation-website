@@ -3,7 +3,6 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { 
-  Heart, 
   Copy, 
   Check, 
   Building2, 
@@ -13,9 +12,11 @@ import {
   Sparkles, 
   GraduationCap, 
   Award,
-  ArrowRight,
   Info,
-  CheckCircle2
+  CheckCircle2,
+  ExternalLink,
+  Mail,
+  MessageCircle
 } from "lucide-react";
 
 interface ImpactTier {
@@ -28,26 +29,26 @@ interface ImpactTier {
 const impactTiers: ImpactTier[] = [
   {
     amount: 500,
-    label: "Learning Kit",
-    description: "Provides essential textbooks, notebooks, and learning kits for 1 student.",
+    label: "Learning Materials",
+    description: "Helps provide textbooks, notebooks and essential classroom materials for students.",
     icon: <BookOpen className="text-brand-gold" size={24} />,
   },
   {
     amount: 1200,
-    label: "Monthly Tutoring",
-    description: "Sponsors 1 month of after-school academic support and mentoring.",
+    label: "Student Learning Support",
+    description: "Contributes to academic instruction, supervised study, monitoring and mentoring.",
     icon: <GraduationCap className="text-brand-clay" size={24} />,
   },
   {
     amount: 3500,
-    label: "Term Sponsorship",
-    description: "Covers a full academic term of tutoring, mentoring, and supplies.",
+    label: "Classroom Support",
+    description: "Helps provide teaching materials, learning activities and academic guidance.",
     icon: <Award className="text-emerald-600" size={24} />,
   },
   {
     amount: 10000,
-    label: "Centre Sponsor",
-    description: "Supports digital devices, teaching aids, and learning centre operations.",
+    label: "Academy Operations",
+    description: "Supports teaching resources, essential equipment and day-to-day learning operations.",
     icon: <Sparkles className="text-brand-gold" size={24} />,
   },
 ];
@@ -56,14 +57,15 @@ export default function DonatePage() {
   const [selectedAmount, setSelectedAmount] = useState<number | "custom">(1200);
   const [customAmount, setCustomAmount] = useState<string>("");
   const [copiedField, setCopiedField] = useState<string | null>(null);
-
-  // Form State
+  const [copyError, setCopyError] = useState<string | null>(null);
   const [donorName, setDonorName] = useState("");
   const [donorEmail, setDonorEmail] = useState("");
   const [donorPhone, setDonorPhone] = useState("");
-  const [donorPan, setDonorPan] = useState("");
+  const [donorReference, setDonorReference] = useState("");
   const [paymentMode, setPaymentMode] = useState("upi");
-  const [submittedId, setSubmittedId] = useState<string | null>(null);
+  const [receiptPrepared, setReceiptPrepared] = useState(false);
+  const [preparedEmailUrl, setPreparedEmailUrl] = useState("");
+  const [formError, setFormError] = useState<string | null>(null);
 
   const bankDetails = {
     accountName: "ISLAH FOUNDATION",
@@ -75,22 +77,72 @@ export default function DonatePage() {
     upiId: "20261207000230-qrp@cbin",
   };
 
-  const copyToClipboard = (text: string, fieldName: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedField(fieldName);
-    setTimeout(() => setCopiedField(null), 2500);
-  };
-
-  const handleFormSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const refNum = "DON-" + Math.floor(100000 + Math.random() * 900000);
-    setSubmittedId(refNum);
+  const copyToClipboard = async (text: string, fieldName: string) => {
+    try {
+      if (!navigator.clipboard) {
+        throw new Error("Clipboard access is unavailable");
+      }
+      await navigator.clipboard.writeText(text);
+      setCopyError(null);
+      setCopiedField(fieldName);
+      setTimeout(() => setCopiedField(null), 2500);
+    } catch {
+      setCopiedField(null);
+      setCopyError("Copy was blocked by your browser. Please select and copy the detail manually.");
+    }
   };
 
   const currentEffectiveAmount =
     selectedAmount === "custom"
-      ? parseFloat(customAmount) || 0
+      ? Math.max(0, Number.parseInt(customAmount, 10) || 0)
       : selectedAmount;
+
+  const amountText = currentEffectiveAmount > 0
+    ? `₹${currentEffectiveAmount.toLocaleString("en-IN")}`
+    : "the transferred amount";
+  const upiPaymentUrl = currentEffectiveAmount > 0
+    ? `upi://pay?pa=${encodeURIComponent(bankDetails.upiId)}&pn=${encodeURIComponent(bankDetails.accountName)}&am=${currentEffectiveAmount}&cu=INR`
+    : null;
+  const receiptMessage = encodeURIComponent(
+    `Hello Islah Foundation, I have made a donation of ${amountText} and would like to request a donation receipt. Please let me know which transaction details you need for verification.`
+  );
+  const whatsappReceiptUrl = `https://wa.me/918757619741?text=${receiptMessage}`;
+  const emailReceiptUrl = `mailto:islahfoundation.ngo@gmail.com?subject=${encodeURIComponent("Donation receipt request")}&body=${receiptMessage}`;
+
+  const handleFormSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    if (currentEffectiveAmount < 1) {
+      setFormError("Please choose a valid donation amount before preparing your receipt request.");
+      return;
+    }
+
+    const paymentLabels: Record<string, string> = {
+      upi: "UPI / QR Code",
+      neft: "NEFT / RTGS / IMPS",
+      cheque: "Cheque / Demand Draft",
+    };
+    const emailBody = [
+      "Hello Islah Foundation,",
+      "",
+      "I have completed a donation and would like to request a donation receipt.",
+      "",
+      `Name: ${donorName}`,
+      `Email: ${donorEmail}`,
+      `Mobile / WhatsApp: ${donorPhone}`,
+      `Amount: ${amountText}`,
+      `Payment method: ${paymentLabels[paymentMode] ?? paymentMode}`,
+      `Transaction ID / UTR: ${donorReference || "Not provided"}`,
+      "",
+      "Please verify the contribution against your bank records and let me know if any additional information is required.",
+    ].join("\n");
+
+    const mailtoUrl = `mailto:islahfoundation.ngo@gmail.com?subject=${encodeURIComponent("Donation receipt request")}&body=${encodeURIComponent(emailBody)}`;
+    setFormError(null);
+    setPreparedEmailUrl(mailtoUrl);
+    setReceiptPrepared(true);
+    window.location.href = mailtoUrl;
+  };
 
   return (
     <div className="bg-[#fbf8f1] min-h-screen pb-12 lg:pb-16">
@@ -111,7 +163,7 @@ export default function DonatePage() {
             Invest in a Child’s Future in Kishanganj
           </h1>
           <p className="text-sm md:text-base text-brand-sage max-w-2xl mx-auto leading-relaxed">
-            Your contributions directly fund after-school academic support, learning materials, mentorship, and foundational skills for underserved children.
+            Your contribution supports structured learning, teaching resources, supervised study, mentoring, Tarbiyah and educational opportunity through Islah Academy.
           </p>
         </div>
       </section>
@@ -135,6 +187,7 @@ export default function DonatePage() {
                   setSelectedAmount(tier.amount);
                   setCustomAmount("");
                 }}
+                aria-pressed={selectedAmount === tier.amount}
                 className={`p-6 rounded-2xl border text-left transition-all relative flex flex-col justify-between ${
                   selectedAmount === tier.amount
                     ? "bg-white border-brand-green shadow-lg ring-2 ring-brand-green/20"
@@ -163,12 +216,17 @@ export default function DonatePage() {
               <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-brand-green">₹</span>
               <input
                 type="number"
+                min="1"
+                step="1"
+                inputMode="numeric"
                 placeholder="e.g. 5000"
                 value={customAmount}
                 onChange={(e) => {
-                  setCustomAmount(e.target.value);
+                  const nextAmount = e.target.value;
+                  setCustomAmount(nextAmount.startsWith("-") ? "" : nextAmount);
                   setSelectedAmount("custom");
                 }}
+                aria-label="Custom donation amount in rupees"
                 className="w-full pl-8 pr-4 py-2 text-sm font-bold border border-brand-sage rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-green bg-brand-ivory/50"
               />
             </div>
@@ -201,6 +259,7 @@ export default function DonatePage() {
                       onClick={() => copyToClipboard(bankDetails.accountName, "accName")}
                       className="p-1 text-gray-400 hover:text-brand-green"
                       title="Copy Account Name"
+                      aria-label="Copy account name"
                     >
                       {copiedField === "accName" ? <Check size={16} className="text-emerald-600" /> : <Copy size={16} />}
                     </button>
@@ -221,6 +280,7 @@ export default function DonatePage() {
                       onClick={() => copyToClipboard(bankDetails.accountNumber, "accNum")}
                       className="p-1 text-gray-400 hover:text-brand-green"
                       title="Copy Account Number"
+                      aria-label="Copy account number"
                     >
                       {copiedField === "accNum" ? <Check size={16} className="text-emerald-600" /> : <Copy size={16} />}
                     </button>
@@ -236,6 +296,7 @@ export default function DonatePage() {
                       onClick={() => copyToClipboard(bankDetails.ifscCode, "ifsc")}
                       className="p-1 text-gray-400 hover:text-brand-green"
                       title="Copy IFSC Code"
+                      aria-label="Copy IFSC code"
                     >
                       {copiedField === "ifsc" ? <Check size={16} className="text-emerald-600" /> : <Copy size={16} />}
                     </button>
@@ -251,7 +312,7 @@ export default function DonatePage() {
 
             <div className="mt-6 pt-4 border-t border-gray-100 flex items-center gap-2 text-xs text-emerald-800 bg-emerald-50 p-3 rounded-lg">
               <ShieldCheck size={18} className="shrink-0 text-emerald-600" />
-              <span>Official Registered Public Charitable Trust Account. All funds protected by statutory governance.</span>
+              <span>Verify the beneficiary name before authorising payment. Islah Foundation will never ask for your OTP, UPI PIN or banking password.</span>
             </div>
           </div>
 
@@ -282,6 +343,7 @@ export default function DonatePage() {
                   type="button"
                   onClick={() => copyToClipboard(bankDetails.upiId, "upi")}
                   className="px-2.5 py-1 bg-brand-green text-white rounded font-bold text-[10px] uppercase hover:bg-[#083F33] transition-colors flex items-center gap-1"
+                  aria-label="Copy UPI ID"
                 >
                   {copiedField === "upi" ? (
                     <>
@@ -294,31 +356,67 @@ export default function DonatePage() {
                   )}
                 </button>
               </div>
+
+              {upiPaymentUrl ? (
+                <a
+                  href={upiPaymentUrl}
+                  className="mt-4 mx-auto flex min-h-12 max-w-xs items-center justify-center gap-2 rounded-lg bg-brand-gold px-5 text-sm font-bold text-white transition-colors hover:bg-[#a6822c]"
+                >
+                  Open UPI App <ExternalLink size={16} aria-hidden="true" />
+                </a>
+              ) : (
+                <p className="mt-4 text-sm text-brand-clay">Choose a valid amount to open your UPI app.</p>
+              )}
             </div>
 
-            <p className="text-[11px] text-gray-500 mt-6">
+            <p className="text-sm text-gray-500 mt-6">
               Enter amount <strong className="text-brand-green">₹{currentEffectiveAmount.toLocaleString("en-IN")}</strong> in your UPI app when scanning.
             </p>
           </div>
         </div>
 
-        {/* Step 3: Donor Receipt Form */}
+        <div className="sr-only" aria-live="polite">
+          {copiedField ? "Copied to clipboard." : ""}
+        </div>
+        {copyError && (
+          <p role="alert" className="mb-8 text-center text-sm font-medium text-brand-clay">
+            {copyError}
+          </p>
+        )}
+
+        {/* Step 3: Donation Receipt Request */}
         <div className="bg-white p-6 md:p-10 rounded-2xl border border-gray-100 shadow-sm max-w-4xl mx-auto">
-          {submittedId ? (
+          {receiptPrepared ? (
             <div className="text-center py-8">
               <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 size={36} />
               </div>
-              <h3 className="font-serif text-3xl text-brand-green mb-2">Thank You for Your Contribution!</h3>
+              <h3 className="font-serif text-3xl text-brand-green mb-2">Your Receipt Request Is Ready</h3>
               <p className="text-sm text-gray-600 max-w-lg mx-auto mb-6 leading-relaxed">
-                Your support notice has been recorded under Reference ID: <strong className="text-brand-green font-mono">{submittedId}</strong>. A digital receipt acknowledgment will be dispatched to your email shortly.
+                Your email app should open with a prepared request. Review and send that email to complete the request. Nothing is recorded until you send the email or contact us on WhatsApp.
               </p>
+              <div className="flex flex-col sm:flex-row justify-center gap-3">
+                <a
+                  href={preparedEmailUrl || emailReceiptUrl}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-green px-6 text-sm font-bold text-white transition-colors hover:bg-[#083F33]"
+                >
+                  <Mail size={17} aria-hidden="true" /> Open Email Again
+                </a>
+                <a
+                  href={whatsappReceiptUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-brand-green px-6 text-sm font-bold text-brand-green transition-colors hover:bg-brand-green hover:text-white"
+                >
+                  <MessageCircle size={17} aria-hidden="true" /> Request via WhatsApp
+                </a>
+              </div>
               <button
                 type="button"
-                onClick={() => setSubmittedId(null)}
-                className="bg-brand-green text-white px-6 py-2.5 rounded text-xs font-bold uppercase tracking-wider hover:bg-[#083F33]"
+                onClick={() => setReceiptPrepared(false)}
+                className="mt-5 text-sm font-bold text-brand-green underline underline-offset-4"
               >
-                Submit Another Contribution
+                Prepare Another Request
               </button>
             </div>
           ) : (
@@ -326,7 +424,7 @@ export default function DonatePage() {
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-widest text-brand-clay block mb-1">Step 3</span>
                 <h3 className="font-serif text-2xl text-brand-green">Request Digital Donation Receipt</h3>
-                <p className="text-xs text-gray-500">Fill in your details below so we can issue your official receipt acknowledgment after verification.</p>
+                <p className="text-sm text-gray-500">After completing your transfer, prepare an email request so the contribution can be verified against the Foundation&apos;s bank records.</p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -367,13 +465,13 @@ export default function DonatePage() {
                 </div>
 
                 <div>
-                  <label className="text-xs uppercase font-bold text-brand-green block mb-1">PAN Number (Optional for Tax Reporting)</label>
+                  <label className="text-xs uppercase font-bold text-brand-green block mb-1">Transaction ID / UTR (Optional)</label>
                   <input
                     type="text"
-                    placeholder="e.g. ABCDE1234F"
-                    value={donorPan}
-                    onChange={(e) => setDonorPan(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm border border-brand-sage rounded-lg bg-brand-ivory/50 focus:outline-none focus:ring-2 focus:ring-brand-green uppercase"
+                    placeholder="Enter your payment reference"
+                    value={donorReference}
+                    onChange={(e) => setDonorReference(e.target.value)}
+                    className="w-full px-3.5 py-2.5 text-sm border border-brand-sage rounded-lg bg-brand-ivory/50 focus:outline-none focus:ring-2 focus:ring-brand-green"
                   />
                 </div>
               </div>
@@ -403,12 +501,33 @@ export default function DonatePage() {
                 </div>
               </div>
 
+              {formError && (
+                <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm font-medium text-red-700">
+                  {formError}
+                </p>
+              )}
+
               <button
                 type="submit"
                 className="w-full bg-brand-green text-white py-3.5 rounded-lg font-bold uppercase tracking-wider hover:bg-[#083F33] transition-colors shadow-md flex items-center justify-center gap-2"
               >
-                Submit Donation Acknowledgment Request <ArrowRight size={16} />
+                <Mail size={17} aria-hidden="true" /> Prepare Email Receipt Request
               </button>
+
+              <div className="text-center">
+                <a
+                  href={whatsappReceiptUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 text-sm font-bold text-brand-green underline underline-offset-4"
+                >
+                  <MessageCircle size={17} aria-hidden="true" /> Prefer WhatsApp? Start a receipt request
+                </a>
+              </div>
+
+              <p className="text-center text-sm text-gray-500">
+                Never share your OTP, UPI PIN, card PIN or banking password with anyone.
+              </p>
             </form>
           )}
         </div>
@@ -419,7 +538,7 @@ export default function DonatePage() {
           <div className="space-y-1 text-gray-600 leading-relaxed">
             <p className="font-bold text-brand-charcoal">Tax & Governance Information:</p>
             <p>
-              Islah Foundation is a registered public charitable trust in Bihar, India. Our statutory 80G Tax Exemption registration is currently under official processing. For any financial compliance queries or specific grant agreements, please write to our finance team at <a href="mailto:info@islahfoundation.org" className="text-brand-green font-bold hover:underline">info@islahfoundation.org</a>.
+              Islah Foundation is a registered public charitable trust in Bihar, India. Its 80G application is currently under processing, so donations do not yet qualify for an 80G tax deduction. For financial compliance queries, email <a href="mailto:islahfoundation.ngo@gmail.com" className="text-brand-green font-bold hover:underline">islahfoundation.ngo@gmail.com</a> or review the <Link href="/policies/donation" className="text-brand-green font-bold hover:underline">Donation Policy</Link>.
             </p>
           </div>
         </div>
