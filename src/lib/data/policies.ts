@@ -46,7 +46,7 @@ export const policiesData: Record<string, PolicyDoc> = {
         heading: "4. Cancellation & Refund Policy",
         content: [
           "Donations made to Islah Foundation are voluntary contributions toward public charitable work and are generally non-refundable.",
-          "In the event of an accidental duplicate transaction or technical error during online payment, donors may submit a written refund request to info@islahfoundation.org within 7 days of the transaction.",
+          "In the event of an accidental duplicate transaction or technical error during online payment, donors may submit a written refund request to islahfoundation.ngo@gmail.com within 7 days of the transaction.",
           "Valid refund claims will be verified against banking records and processed back to the original payment source within 10 to 14 business days."
         ]
       }
@@ -85,7 +85,7 @@ export const policiesData: Record<string, PolicyDoc> = {
         heading: "4. Data Security & Storage",
         content: [
           "We implement standard security procedures and encrypted communication protocols (HTTPS/SSL) to prevent unauthorized access, disclosure, or modification of personal data.",
-          "Users may contact info@islahfoundation.org at any time to request updates to their stored contact preferences or data deletion."
+          "Users may contact islahfoundation.ngo@gmail.com at any time to request updates to their stored contact preferences or data deletion."
         ]
       }
     ]
@@ -121,7 +121,7 @@ export const policiesData: Record<string, PolicyDoc> = {
       {
         heading: "4. Incident Reporting & Grievance Mechanism",
         content: [
-          "Any safety concern or suspicion of misconduct must be reported immediately to our designated Safeguarding Officer at info@islahfoundation.org or through our confidential Grievance Redressal portal.",
+          "Any safety concern or suspicion of misconduct must be reported immediately to our designated Safeguarding Officer at islahfoundation.ngo@gmail.com or through our confidential Grievance Redressal portal.",
           "All reported incidents are investigated promptly and discreetly in full cooperation with statutory child protection authorities."
         ]
       }

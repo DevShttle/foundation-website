@@ -99,8 +99,8 @@ export function Header() {
             <span className="opacity-80">Kishanganj, Bihar</span>
           </div>
           <div className="flex items-center gap-6">
-            <a href="mailto:info@islahfoundation.org" className="flex items-center gap-2 hover:text-white transition-colors">
-              <EnvelopeSimple weight="bold" /> info@islahfoundation.org
+            <a href="mailto:islahfoundation.ngo@gmail.com" className="flex items-center gap-2 hover:text-white transition-colors">
+              <EnvelopeSimple weight="bold" /> islahfoundation.ngo@gmail.com
             </a>
             <a href="tel:+918757619741" className="flex items-center gap-2 hover:text-white transition-colors">
               <Phone weight="bold" /> +91 87576 19741

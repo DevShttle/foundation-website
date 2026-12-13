@@ -88,7 +88,7 @@ export default async function PolicyDetailPage({ params }: Props) {
               </div>
             </div>
             <a
-              href="mailto:info@islahfoundation.org"
+              href="mailto:islahfoundation.ngo@gmail.com"
               className="bg-brand-green text-white px-5 py-2.5 rounded text-xs font-bold uppercase tracking-wider hover:bg-[#083F33] transition-colors shrink-0"
             >
               Contact Us
